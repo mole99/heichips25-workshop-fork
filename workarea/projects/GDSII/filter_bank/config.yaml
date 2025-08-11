@@ -1,0 +1,69 @@
+# LibreLane configuration file  (filterbank ihp-sg13g2)
+
+DESIGN_NAME: fb_top
+
+VERILOG_DEFINES: 
+ - FUNCTIONAL
+ - PLATFORM_iHP_SG13G2
+
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 1000, 1000]
+PL_TARGET_DENSITY_PCT: 60
+
+meta:
+  flow: Classic
+  substituting_steps:
+    Verilator.Lint: null
+
+VERILOG_INCLUDE_DIRS:
+ - dir::src/include
+
+VERILOG_FILES:
+ - dir::src/*.v
+ - dir::src/syn/rtl/prim_clock_gating.v
+
+CLOCK_PORT: clk_i
+CLOCK_PERIOD: 20 # 20ns = 50MHz
+
+ERROR_ON_SYNTH_CHECKS: false        # should be set to true
+
+MACROS:
+  RM_IHPSG13_1P_512x32_c2_bm_bist:
+    gds:
+      - pdk_dir::libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_512x32_c2_bm_bist.gds
+    lef:
+      - pdk_dir::libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_512x32_c2_bm_bist.lef
+    nl:
+      - pdk_dir::libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v
+    lib:
+      nom_typ_1p20V_25C:
+        - pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_typ_1p20V_25C.lib
+      nom_fast_1p32V_m40C:
+        - pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_fast_1p32V_m55C.lib
+      nom_slow_1p08V_125C:
+        - pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib
+    instances:
+      i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
+        location: [30, 30]
+        orientation: E
+      i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
+        location: [30, 30]
+        orientation: W
+      i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
+        location: [30, 30]
+        orientation: N
+      i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
+        location: [30, 30]
+        orientation: S
+
+PDN_MACRO_CONNECTIONS:
+  - "i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
+  - "i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
+  - "i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
+  - "i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
+  - "i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
+  - "i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
+  - "i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
+  - "i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
+
+FP_PDN_CFG: dir::pdn_cfg.tcl
