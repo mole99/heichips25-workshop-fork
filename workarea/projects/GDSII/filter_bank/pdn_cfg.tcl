@@ -137,3 +137,7 @@ add_pdn_connect \
 add_pdn_connect \
     -grid macro \
     -layers "Metal4 TopMetal1"
+
+add_pdn_connect \
+    -grid macro \
+    -layers "Metal4 TopMetal2"

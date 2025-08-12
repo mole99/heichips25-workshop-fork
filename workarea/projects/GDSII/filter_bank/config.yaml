@@ -43,27 +43,27 @@ MACROS:
       nom_slow_1p08V_125C:
         - pdk_dir::libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib
     instances:
-      i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
-        location: [30, 30]
-        orientation: E
-      i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
-        location: [30, 30]
+      i_fb_mem_top.i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist:
+        location: [50, 50]
         orientation: W
-      i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
-        location: [30, 30]
+      i_fb_mem_top.i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist:
+        location: [760, 50]
+        orientation: E
+      i_fb_mem_top.i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist:
+        location: [50, 760]
         orientation: N
-      i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram:
-        location: [30, 30]
-        orientation: S
+      i_fb_mem_top.i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist:
+        location: [520, 760]
+        orientation: N
 
 PDN_MACRO_CONNECTIONS:
-  - "i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
-  - "i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
-  - "i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
-  - "i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
-  - "i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
-  - "i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
-  - "i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDD! VSS!"
-  - "i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist.sram VPWR VGND VDDARRAY! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDD! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b0.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDDARRAY! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDD! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b1.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDDARRAY! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDD! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b2.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDDARRAY! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDD! VSS!"
+  - "i_fb_mem_top.i_dpram_wrap_b3.i_RM_IHPSG13_1P_512x32_c2_bm_bist VPWR VGND VDDARRAY! VSS!"
 
 FP_PDN_CFG: dir::pdn_cfg.tcl

@@ -11,6 +11,16 @@ module prim_clock_gating (
   output clk_o
 );
 
+`ifdef PLATFORM_iHP_SG13G2
+
+sg13g2_lgcp_1 clk_gate (
+    .GCLK   (clk_o),
+    .GATE   (en_i | test_en_i),
+    .CLK    (clk_i)
+);
+
+`else
+
   reg en_latch;
 
   always @* begin
@@ -19,5 +29,7 @@ module prim_clock_gating (
     end
   end
   assign clk_o = en_latch & clk_i;
+
+`endif
 
 endmodule
